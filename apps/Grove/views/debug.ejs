@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+	<meta charset="utf-8">
+	<meta http-equiv="Content-Script-Type" content="text/javascript">
+	<meta http-equiv="Content-Style-Type" content="text/css">
+	<title>Pretendo eShop</title>
+	<link rel="stylesheet" href="/css/minified/index.css">
+</head>
+
+<body>
+	<h1>Debug Menu</h1>
+	<h2>everytime we take one step back, we turn around and take 3 steps forward</h2>
+	<img src="/imagemisc/evillevy.png" alt="">
+	<br />
+
+	<script type="text/javascript" src="/js/grove.js"
+		onerror="wiiuErrorViewer.openByCode(1119000);wiiuBrowser.jumpToHomeButtonMenu()"></script>
+	<script lang="javascript">
+		Grove.init();
+	</script>
+	<button onclick="location.reload();">Refresh</button>
+	<br>
+	<button onclick="getGlobals();">Get Globals</button>
+	<button onclick="getGlobalMethods('wiiuEC');">Get global methods</button>
+	<button onclick="alert(JSON.stringify(wiiuDevice.getAocContentIndexList('00050000')));">Test method</button>
+	<button onclick="alert(JSON.stringify(wiiuEC.getDownloadTaskStateForDebug()));">Test debug method</button>
+	<br>
+	<button onclick="Grove.enableHomeButton();">Enable home</button>
+	<button onclick="Grove.disableHomeButton();">Disable home</button>
+	<button
+		onclick="Grove.lockUserOperation(); (function l(){setTimeout(function(){Grove.unlockUserOperation();l();},8000);})();">Disable
+		user operation for 8 seconds.</button>
+	<br>
+	<!--
+		<button onclick="Grove.requestTicket('1633213454495675'); Grove.installTitle('000500001016E100', '0');">Install Shovel Knight</button>
+		<button onclick="Grove.requestTicket('1504125632659492'); Grove.installTitle('00050000101999ff', '0');">Install Nintendont</button>
+		<br>
+		-->
+	<select id="install" style="width: 500px; height: 50px;">
+		<option value="0005000010198900">Yoshi's Island DS</option>
+		<option value="0005000010135000">Art of Balance</option>
+		<option value="0005000010194000">Meme Run</option>
+		<option value="000500001010dd00">ZombiU</option>
+		<option value="0005000010183a00">Mario Kart 8 JPN Camp Software</option>
+		<option value="005000010102e00">Amazon Instant Video</option>
+		<option value="0005000010102172">NUSspli</option>
+	</select>
+	<br>
+	<button onclick="installSelection();">Install</button>
+	<br>
+	<a href="/geisha/#top"><button>#top</button></a>
+	<br>
+	<button onclick="Grove.closeShop();">Close</button>
+
+	<script>
+		function getGlobals() {
+			if (Object.keys) {
+				var _wiiuglobals = [];
+				var globals = Object.keys(window);
+
+				for (var i = 0; i <= globals.length; i++) {
+					var global = globals[i];
+					if (global && global.slice) {
+						var prefix = global.slice(0, 4);
+						if (prefix == 'wiiu') {
+							_wiiuglobals.push(global);
+						}
+					}
+				}
+
+				alert(_wiiuglobals);
+			} else {
+				alert('Object.keys is not defined');
+			}
+		}
+
+		function getGlobalMethods(global) {
+			if (!global) global = 'wiiu';
+			global = window[global];
+
+			if (global) {
+				var prototype = Object.getPrototypeOf(global);
+				var members = Object.getOwnPropertyNames(prototype);
+
+				alert(members);
+			} else {
+				alert('Global not found');
+			}
+		}
+
+		function getMethodSource(global, method) {
+			global = window[global];
+
+			if (global) {
+				alert(typeof global[method].arguments)
+			} else {
+				alert('Global not found');
+			}
+		}
+
+		function installSelection() {
+			var selection = document.getElementById("install").value;
+
+			switch (selection) {
+				case "0005000010198900":
+					Grove.requestTicket('5948596344244446'); Grove.installTitle('0005000010198900', '1');
+					break;
+				case "005000010102e00":
+					Grove.requestTicket('7040952989752304'); Grove.installTitle('005000010102e00', '1');
+					break;
+				case "0005000010194000":
+					Grove.requestTicket('5561543784833259'); Grove.installTitle('0005000010194000', '1');
+					break;
+				case "0005000010102172":
+					Grove.requestTicket('0894628358369267'); Grove.installTitle('0005000010102172', '1');
+					break;
+				case "0005000010135000":
+					Grove.requestTicket('4527552225772699'); Grove.installTitle('0005000010135000', '1');
+					break;
+				case "000500001010dd00":
+					Grove.requestTicket('6809163794938339'); Grove.installTitle('000500001010dd00', '1');
+					break;
+				case "0005000010183a00":
+					Grove.requestTicket('2144093113520028'); Grove.installTitle('0005000010183a00', '1');
+					break;
+			}
+		}
+	</script>
+
+	<style>
+		button {
+			width: 250px;
+			height: 100px;
+			font-size: 25px;
+		}
+	</style>
+</body>
+
+</html>
+
+<!--
+0005000010105700
+5052525441524348
+-->

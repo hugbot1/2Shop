@@ -1,0 +1,93 @@
+{
+	"root": true,
+	"env": {
+		"es6": true
+	},
+	"extends": "eslint:recommended",
+	"rules": {
+		"require-atomic-updates": "warn",
+		"no-case-declarations": "off",
+		"no-empty": "off",
+		"no-console": "off",
+		"linebreak-style": "off",
+		"no-global-assign": "off",
+		"prefer-const": "error",
+		"no-var": "error",
+		"one-var": [
+			"error",
+			"never"
+		],
+		"indent": [
+			"error",
+			"tab",
+			{
+				"SwitchCase": 1
+			}
+		],
+		"quotes": [
+			"error",
+			"single"
+		],
+		"semi": [
+			"error",
+			"always"
+		]
+	},
+	"overrides": [
+		{
+			"files": [
+				"src/**/*.ts"
+			],
+			"parser": "@typescript-eslint/parser",
+			"plugins": [
+				"@typescript-eslint"
+			],
+			"extends": [
+				"plugin:@typescript-eslint/recommended"
+			],
+			"env": {
+				"node": true,
+				"commonjs": true,
+				"es6": true
+			},
+			"parserOptions": {
+				"ecmaVersion": 2018,
+				"sourceType": "module"
+			},
+			"rules": {
+				"no-unused-vars": "off",
+				"@typescript-eslint/no-unused-vars": "error"
+			}
+		},
+		{
+			"files": [
+				"client-src/**/*.ts"
+			],
+			"parser": "@typescript-eslint/parser",
+			"plugins": [
+				"@typescript-eslint"
+			],
+			"extends": [
+				"plugin:@typescript-eslint/recommended"
+			],
+			"env": {
+				"browser": true
+			},
+			"parserOptions": {
+				"ecmaVersion": 2018,
+				"sourceType": "script"
+			},
+			"globals": {
+				"wiiuSystemSetting": "readonly",
+				"wiiuBrowser": "readonly",
+				"wiiuEC": "readonly"
+			},
+			"rules": {
+				"no-var": "off",
+				"prefer-const": "off",
+				"no-unused-vars": "off",
+				"@typescript-eslint/no-unused-vars": "error"
+			}
+		}
+	]
+}

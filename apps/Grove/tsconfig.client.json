@@ -1,0 +1,22 @@
+{
+	"compilerOptions": {
+		"target": "ES5",
+		"module": "none",
+		"lib": [
+			"ES5",
+			"DOM"
+		],
+		"rootDir": "client-src",
+		"outDir": "public/js",
+		"strict": true,
+		"alwaysStrict": false,
+		"noImplicitAny": true,
+		"skipLibCheck": true,
+		"forceConsistentCasingInFileNames": true,
+		"sourceMap": false,
+		"declaration": false
+	},
+	"include": [
+		"client-src/**/*.ts"
+	]
+}
