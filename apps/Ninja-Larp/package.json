@@ -1,0 +1,20 @@
+{
+  "name": "grove",
+  "version": "1.0.0",
+  "description": "ninja larping server",
+  "main": "./src/server",
+  "scripts": {
+    "lint": "./node_modules/.bin/eslint .",
+    "start": "node .",
+    "start:dev": "NODE_ENV=development node ."
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "colors": "^1.4.0",
+    "express": "^4.17.1",
+    "fs-extra": "^8.1.0",
+    "morgan": "^1.9.1"
+  }
+}
