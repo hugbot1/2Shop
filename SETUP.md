@@ -21,3 +21,10 @@ Back in the HTTPS tab click Actions > Export Root Certificate to Desktop
 <br />
 In the HTTPS tab also add "https://idbe-wup.cdn.nintendo.net" to the "Skip decryption for the following hosts" box
 <br />
+Press OK
+<br />
+Now click on the "FiddlerScript" tab
+<br />
+Replace the contents with "https://github.com/hugbot1/2Shop/blob/main/fiddlerscript.js"
+<br />
+Click "Save Script"
