@@ -24,7 +24,7 @@
 8. In the HTTPS tab also add `"https://idbe-wup.cdn.nintendo.net"` to the "Skip decryption for the following hosts" box
 9. Press OK
 10. Now click on the "FiddlerScript" tab
-12. Replace the contents with:
+12. Replace the contents with the contents of this file, NOT THE LINK:
 
     ```text
     https://github.com/hugbot1/2Shop/blob/main/fiddlerscript.js
