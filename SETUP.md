@@ -37,6 +37,9 @@ LOCAL_PC_IP_HERE ccs.cdn.wup.shop.test.cc
 
 # Starting servers
 
+> [!NOTE]  
+> YO! THIS IS IMPORTANT: In each app (Grove, Ninja-Larp, SOAP), before running the setup commands go to each respective /src folder and duplicate example.config.json and rename it to config.json
+
 1. Navigate to the cloned 2Shop repo
 2. Navigate to the "nginx" folder
 3. Then run "nginx.exe" (must be in command prompt)
