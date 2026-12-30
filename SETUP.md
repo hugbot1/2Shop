@@ -47,7 +47,7 @@
 5. Add the following at the bottom of your hosts file:
 
    ```text
-   #eshop hosts start
+   # eshop hosts start
 
    LOCAL_PC_IP_HERE ninja.wup.shop.test.cc
    LOCAL_PC_IP_HERE eshop.test.cc
@@ -56,7 +56,7 @@
    LOCAL_PC_IP_HERE ccs.wup.shop.test.cc
    LOCAL_PC_IP_HERE ccs.cdn.wup.shop.test.cc
 
-   #eshop hosts end
+   # eshop hosts end
    ```
 
    After that click file, then save (if your ip ever changes, this needs too also)
@@ -90,4 +90,4 @@
 13. run `npm start`
 
 
-## Proceed to <a href="https://example.com">Connecting the Wii U console<a/>
+## Proceed to <a href="https://github.com/hugbot1/2Shop/blob/main/SETUP2.md">Connecting the Wii U console<a/>
